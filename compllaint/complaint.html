@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Complaint Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            font-size: 28px;
+            margin-right: 10px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .complaint-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #4b6cb7;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .required::after {
+            content: '*';
+            color: #e74c3c;
+            margin-left: 4px;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            background: #2ecc71;
+            color: white;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        .priority-low {
+            color: #27ae60;
+        }
+
+        .priority-medium {
+            color: #f39c12;
+        }
+
+        .priority-high {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">📚</div>
+                <h1>Student Complaint Portal</h1>
+            </div>
+            <p class="subtitle">We're here to help resolve your concerns</p>
+        </header>
+
+        <div class="success-message" id="successMessage">
+            Your complaint has been submitted successfully! We will get back to you within 48 hours.
+        </div>
+
+        <div class="complaint-form">
+            <form id="complaintForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentId" class="required">Student ID</label>
+                        <input type="text" id="studentId" name="studentId" placeholder="Enter your student ID">
+                        <div class="error" id="studentIdError">Please enter a valid student ID</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="required">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email">
+                        <div class="error" id="emailError">Please enter a valid email address</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName" class="required">First Name</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Enter your first name">
+                        <div class="error" id="firstNameError">Please enter your first name</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName" class="required">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Enter your last name">
+                        <div class="error" id="lastNameError">Please enter your last name</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="department" class="required">Department</label>
+                    <select id="department" name="department">
+                        <option value="">Select your department</option>
+                        <option value="computer-science">Computer Science</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="business">Business Administration</option>
+                        <option value="arts">Arts & Humanities</option>
+                        <option value="science">Natural Sciences</option>
+                        <option value="medical">Medical Sciences</option>
+                        <option value="law">Law</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <div class="error" id="departmentError">Please select your department</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintType" class="required">Complaint Type</label>
+                    <select id="complaintType" name="complaintType">
+                        <option value="">Select complaint type</option>
+                        <option value="academic">Academic Issue</option>
+                        <option value="faculty">Faculty Related</option>
+                        <option value="facilities">Facilities Problem</option>
+                        <option value="administrative">Administrative Issue</option>
+                        <option value="financial">Financial Matter</option>
+                        <option value="harassment">Harassment</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <div class="error" id="complaintTypeError">Please select a complaint type</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority" class="required">Priority Level</label>
+                    <select id="priority" name="priority">
+                        <option value="">Select priority level</option>
+                        <option value="low" class="priority-low">Low - Not urgent</option>
+                        <option value="medium" class="priority-medium">Medium - Important</option>
+                        <option value="high" class="priority-high">High - Very urgent</option>
+                    </select>
+                    <div class="error" id="priorityError">Please select a priority level</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintDetails" class="required">Complaint Details</label>
+                    <textarea id="complaintDetails" name="complaintDetails" placeholder="Please describe your complaint in detail..."></textarea>
+                    <div class="error" id="complaintDetailsError">Please provide details about your complaint</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="desiredResolution">Desired Resolution</label>
+                    <textarea id="desiredResolution" name="desiredResolution" placeholder="What resolution would you like to see?"></textarea>
+                </div>
+
+                <button type="submit" class="btn">Submit Complaint</button>
+            </form>
+        </div>
+
+        <footer>
+            <p>© 2023 University Complaint Portal. All rights reserved.</p>
+            <p>For urgent matters, please contact the Student Affairs Office directly.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('complaintForm');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Add event listeners for input validation
+            const inputs = form.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+            });
+            
+            // Form submission handler
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                inputs.forEach(input => {
+                    if (!validateField(input)) {
+                        isValid = false;
+                    }
+                });
+                
+                if (isValid) {
+                    // In a real application, you would send the data to a server here
+                    // For this example, we'll just show the success message
+                    successMessage.style.display = 'block';
+                    form.reset();
+                    
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                }
+            });
+            
+            // Field validation function
+            function validateField(field) {
+                const errorElement = document.getElementById(field.id + 'Error');
+                
+                if (field.hasAttribute('required') && !field.value.trim()) {
+                    showError(field, errorElement, 'This field is required');
+                    return false;
+                }
+                
+                if (field.type === 'email' && field.value) {
+                    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailPattern.test(field.value)) {
+                        showError(field, errorElement, 'Please enter a valid email address');
+                        return false;
+                    }
+                }
+                
+                if (field.id === 'studentId' && field.value) {
+                    if (field.value.length < 6) {
+                        showError(field, errorElement, 'Student ID must be at least 6 characters');
+                        return false;
+                    }
+                }
+                
+                // If all validations pass
+                hideError(field, errorElement);
+                return true;
+            }
+            
+            function showError(field, errorElement, message) {
+                field.style.borderColor = '#e74c3c';
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+            
+            function hideError(field, errorElement) {
+                field.style.borderColor = '#ddd';
+                errorElement.style.display = 'none';
+            }
+            
+            // Add visual feedback for priority selection
+            const prioritySelect = document.getElementById('priority');
+            prioritySelect.addEventListener('change', function() {
+                // Remove any existing classes
+                prioritySelect.className = '';
+                
+                // Add class based on selected value
+                if (this.value === 'low') {
+                    prioritySelect.classList.add('priority-low');
+                } else if (this.value === 'medium') {
+                    prioritySelect.classList.add('priority-medium');
+                } else if (this.value === 'high') {
+                    prioritySelect.classList.add('priority-high');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
